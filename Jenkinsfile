@@ -1,40 +1,31 @@
 pipeline {
-    agent any
-    stages {
-        stage('Stage 1: Build') {
-            steps {
-                echo 'Stage 1: Build – Build the code using a build automation tool to compile and package your code. Tool: Maven for Java, npm for Node.js, etc.'
-            }
-        }
-        stage('Stage 2: Unit and Integration Tests') {
-            steps {
-                echo 'Stage 2: Unit and Integration Tests – Run unit tests to ensure the code functions as expected and run integration tests to ensure the different components of the application work together as expected. Mocha/Jest or SuperTest for Nodejs, JUnit for Java.'
-            }
-        }
-        stage('Stage 3: Code Analysis') {
-            steps {
-                echo 'Stage 3: Code Analysis – Integrate a code analysis tool to analyse the code and ensure it meets industry standards. Tool: SonarQube or SonarCloud.'
-            }
-        }
-        stage('Stage 4: Security Scan') {
-            steps {
-                echo 'Stage 4: Security Scan – Perform a security scan on the code using a tool to identify any vulnerabilities. Tool: npm audit for Node.js or OWASP for Java.'
-            }
-        }
-        stage('Stage 5: Deploy to Staging') {
-            steps {
-                echo 'Stage 5: Deploy to Staging – Deploy the application to a staging server (e.g., AWS EC2 instance).Tool: Docker'
-            }
-        }
-        stage('Stage 6: Integration Tests on Staging') {
-            steps {
-                echo 'Stage 6: Integration Tests on Staging – Run integration tests on the staging environment to ensure the application functions as expected in a production-like environment. Tool: Postman or Newman for API tests and Selenium for UI tests.'
-            }
-        }
-        stage('Stage 7: Deploy to Production') {
-            steps {
-                echo 'Stage 7: Deploy to Production – Deploy the application to a production server (e.g., AWS EC2 instance). Tool: Docker '
-            }
-        }
-    }
+agent any
+stages {
+stage('Checkout') {
+steps {
+git branch: 'main', url: ' https://github.com/quan-le/8.2CDevSecOps.git'
+}
+}
+stage('Install Dependencies') {
+steps {
+sh 'npm install'
+}
+}
+stage('Run Tests') {
+steps {
+sh 'npm test || true' // Allows pipeline to continue despite test failures
+}
+}
+stage('Generate Coverage Report') {
+steps {
+// Ensure coverage report exists
+sh 'npm run coverage || true'
+}
+}
+stage('NPM Audit (Security Scan)') {
+steps {
+sh 'npm audit || true' // This will show known CVEs in the output
+}
+}
+}
 }
