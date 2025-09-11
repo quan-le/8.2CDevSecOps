@@ -36,13 +36,7 @@ stage('SonarCloud Analysis') {
         chmod +x sonar-scanner-7.2.0.5079-linux-x64/bin/sonar-scanner
 
         # Run SonarScanner with Jenkins environment variables
-        ./sonar-scanner-7.2.0.5079-linux-x64/bin/sonar-scanner \
-            -Dsonar.projectKey=<your_project_key> \
-            -Dsonar.organization=<your_organization_name> \
-            -Dsonar.host.url=https://sonarcloud.io \
-            -Dsonar.login=$SONAR_TOKEN \
-            -Dsonar.sources=. \
-            -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
+        ./sonar-scanner-7.2.0.5079-linux-x64/bin/sonar-scanner
         '''
     }
 }
