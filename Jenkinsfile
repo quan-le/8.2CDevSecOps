@@ -28,7 +28,7 @@ pipeline {
         }
         stage('Stage 6: Integration Tests on Staging') {
             steps {
-                echo 'Stage 6: Integration Tests on Staging – Run integration tests on the staging environment to ensure the application functions as expected in a production-like environment. Too: Postman or Newman for API tests and Selenium for UI tests.'
+                echo 'Stage 6: Integration Tests on Staging – Run integration tests on the staging environment to ensure the application functions as expected in a production-like environment. Tool: Postman or Newman for API tests and Selenium for UI tests.'
             }
         }
         stage('Stage 7: Deploy to Production') {
