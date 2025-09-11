@@ -33,7 +33,7 @@ pipeline {
         }
         stage('Stage 7: Deploy to Production') {
             steps {
-                echo 'Stage 7: Deploy to Production – Deploy the application to a production server (e.g., AWS EC2 instance). Tool: Docker'
+                echo 'Stage 7: Deploy to Production – Deploy the application to a production server (e.g., AWS EC2 instance). Tool: Docker '
             }
         }
     }
