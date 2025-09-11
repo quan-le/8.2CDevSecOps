@@ -29,6 +29,7 @@ sh 'npm audit || true' // This will show known CVEs in the output
 }
 stage('SonarCloud Analysis') {
     steps {
+        withCredentials([string(credentialsId: 'SONAR_TOKEN', variable: 'SONAR_TOKEN')]) {
         sh '''
         # Download SonarScanner CLI (Linux example)
         curl -Lo sonar-scanner-cli.zip https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-7.2.0.5079-linux-x64.zip
@@ -38,6 +39,7 @@ stage('SonarCloud Analysis') {
         # Run SonarScanner with Jenkins environment variables
         ./sonar-scanner-7.2.0.5079-linux-x64/bin/sonar-scanner
         '''
+        }
     }
 }
 }
