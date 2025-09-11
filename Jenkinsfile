@@ -29,8 +29,7 @@ sh 'npm audit || true' // This will show known CVEs in the output
 }
 stage('SonarCloud Analysis') {
     steps {
-        sh 
-        '''
+        sh '''
         # Download SonarScanner CLI (Linux example)
         curl -Lo sonar-scanner-cli.zip https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-5.14.0.36054-linux.zip
         unzip sonar-scanner-cli.zip
