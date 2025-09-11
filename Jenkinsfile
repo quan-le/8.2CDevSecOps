@@ -31,7 +31,7 @@ stage('SonarCloud Analysis') {
     steps {
         sh '''
         # Download SonarScanner CLI (Linux example)
-        curl -Lo sonar-scanner-cli.zip https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-5.14.0.36054-linux.zip
+        curl -Lo sonar-scanner-cli.zip https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-5.14.0.3894-linux.zip
         unzip sonar-scanner-cli.zip
         chmod +x sonar-scanner-5.14.0.36054-linux/bin/sonar-scanner
 
