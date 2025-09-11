@@ -31,12 +31,12 @@ stage('SonarCloud Analysis') {
     steps {
         sh '''
         # Download SonarScanner CLI (Linux example)
-        curl -Lo sonar-scanner-cli.zip https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-5.14.0.3894-linux.zip
+        curl -Lo sonar-scanner-cli.zip https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-7.2.0.5079-linux-x64.zip
         unzip sonar-scanner-cli.zip
-        chmod +x sonar-scanner-5.14.0.36054-linux/bin/sonar-scanner
+        chmod +x sonar-scanner-7.2.0.5079-linux-x64/bin/sonar-scanner
 
         # Run SonarScanner with Jenkins environment variables
-        ./sonar-scanner-5.14.0.36054-linux/bin/sonar-scanner \
+        ./sonar-scanner-7.2.0.5079-linux-x64/bin/sonar-scanner \
             -Dsonar.projectKey=<your_project_key> \
             -Dsonar.organization=<your_organization_name> \
             -Dsonar.host.url=https://sonarcloud.io \
